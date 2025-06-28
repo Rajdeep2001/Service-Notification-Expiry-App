@@ -1,0 +1,19 @@
+body{
+
+    background-color: #f4f5f7;
+}
+.main-section{
+
+    height: 100vh;
+}
+.custom-card{
+
+/*    height: 76%;
+    width: 60%;*/
+
+    border-radius: 20px;
+}
+.qr-image{
+
+    width: 50%;
+}

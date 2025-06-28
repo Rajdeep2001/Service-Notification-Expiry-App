@@ -1,0 +1,35 @@
+
+.head{
+
+    position: fixed; 
+    z-index:99; 
+    width: 100%;
+}
+
+.headbar-div{
+
+    padding-left: 333px !important;
+    padding-right: 18px !important;
+}
+
+
+.main-section{
+
+    padding:120px 0px 50px 0px;
+    overflow-y: auto;
+    height: 100vh;
+
+}
+
+main{
+
+    background-color: #f4f5f7;
+}
+
+
+
+
+
+
+
+

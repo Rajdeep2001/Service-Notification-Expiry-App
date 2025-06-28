@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +11,9 @@
 <body>
     <header class="bg-white shadow head">
         <div class="d-flex justify-content-between py-3 container-fluid headbar-div">
-            <h4 class="font-weight-bold ">Dashboard</h4>
+            <h4 class="fw-bold ">Dashboard</h4>
             <div class="d-flex justify-content-center">
-                <p class="fw-bold pe-2">Welcome, Admin </p>
+                <p class="fw-bold pe-2">Welcome, {{current_user}} </p>
                 <span>
                     <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-user-circle"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" /></svg>
                 </span>
@@ -23,116 +24,7 @@
         <section>
             <div class="row m-0">
                 <div class="col-md-2 p-0">
-                    <aside class="sidebar">
-                        <h4 class="text-white fw-bold pt-3 ms-3"> Admin Panel </h4>
-
-                        <ul class="nav flex-column">
-                            <li class="nav-item">
-                                <div class="d-flex align-items-center sidebar-lists">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0,0,256,256">
-                                            <g fill="#ece7e7" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><g transform="scale(10.66667,10.66667)"><path d="M12,2c-0.26712,0.00003 -0.52312,0.10694 -0.71094,0.29688l-10.08594,8.80078c-0.12774,0.09426 -0.20313,0.24359 -0.20312,0.40234c0,0.27614 0.22386,0.5 0.5,0.5h2.5v8c0,0.552 0.448,1 1,1h4c0.552,0 1,-0.448 1,-1v-6h4v6c0,0.552 0.448,1 1,1h4c0.552,0 1,-0.448 1,-1v-8h2.5c0.27614,0 0.5,-0.22386 0.5,-0.5c0.00001,-0.15876 -0.07538,-0.30808 -0.20312,-0.40234l-10.08008,-8.79492c-0.00194,-0.00196 -0.0039,-0.00391 -0.00586,-0.00586c-0.18782,-0.18994 -0.44382,-0.29684 -0.71094,-0.29687z"></path></g></g>
-                                        </svg>
-                                    </span>
-                                    <a class="nav-link" href="#">Dashboard</a>
-                                </div>
-                            </li>
-                            
-                            <li class="nav-item">
-                                <div class="d-flex align-items-center">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <g clip-path="url(#clip0_3111_32729)">
-                                            <path d="M17.53 7.77C17.46 7.76 17.39 7.76 17.32 7.77C15.77 7.72 14.54 6.45 14.54 4.89C14.54 3.3 15.83 2 17.43 2C19.02 2 20.32 3.29 20.32 4.89C20.31 6.45 19.08 7.72 17.53 7.77Z" fill="white" />
-                                            <path d="M20.7901 14.7004C19.6701 15.4504 18.1001 15.7304 16.6501 15.5404C17.0301 14.7204 17.2301 13.8104 17.2401 12.8504C17.2401 11.8504 17.0201 10.9004 16.6001 10.0704C18.0801 9.8704 19.6501 10.1504 20.7801 10.9004C22.3601 11.9404 22.3601 13.6504 20.7901 14.7004Z" fill="white" />
-                                            <path d="M6.43991 7.77C6.50991 7.76 6.57991 7.76 6.64991 7.77C8.19991 7.72 9.42991 6.45 9.42991 4.89C9.42991 3.29 8.13991 2 6.53991 2C4.94991 2 3.65991 3.29 3.65991 4.89C3.65991 6.45 4.88991 7.72 6.43991 7.77Z" fill="white" />
-                                            <path d="M6.55012 12.8496C6.55012 13.8196 6.76012 14.7396 7.14012 15.5696C5.73012 15.7196 4.26012 15.4196 3.18012 14.7096C1.60012 13.6596 1.60012 11.9496 3.18012 10.8996C4.25012 10.1796 5.76012 9.88962 7.18012 10.0496C6.77012 10.8896 6.55012 11.8396 6.55012 12.8496Z" fill="white" />
-                                            <path d="M12.12 15.87C12.04 15.86 11.95 15.86 11.86 15.87C10.02 15.81 8.55005 14.3 8.55005 12.44C8.56005 10.54 10.09 9 12 9C13.9 9 15.44 10.54 15.44 12.44C15.43 14.3 13.97 15.81 12.12 15.87Z" fill="white" />
-                                            <path d="M8.87005 17.9396C7.36005 18.9496 7.36005 20.6096 8.87005 21.6096C10.59 22.7596 13.41 22.7596 15.13 21.6096C16.64 20.5996 16.64 18.9396 15.13 17.9396C13.42 16.7896 10.6 16.7896 8.87005 17.9396Z" fill="white" />
-                                            </g>
-                                            <defs>
-                                            <clipPath id="clip0_3111_32729">
-                                            <rect width="24" height="24" fill="white"/>
-                                            </clipPath>
-                                            </defs>
-                                        </svg>
-                                    </span>
-                                    <a class="nav-link" href="#">Users</a>
-                                </div>
-                            </li>
-
-                            <li class="nav-item">
-                                <div class="d-flex align-items-center">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <g clip-path="url(#clip0_3261_13140)">
-                                            <path d="M17.4501 1.26001H7.45007C4.70007 1.26001 2.45007 3.51001 2.45007 6.26001V16.26C2.45007 16.73 2.54007 17.18 2.66007 17.61C3.06007 17.43 3.36007 17.11 3.48007 16.68L3.74007 15.73L3.80007 15.56C3.99007 15.06 4.47007 14.73 5.02007 14.73C5.58007 14.73 6.03007 15.07 6.22007 15.57L6.53007 16.69C6.66007 17.19 7.05007 17.57 7.54007 17.71L8.70007 18.04C9.20007 18.25 9.50007 18.72 9.50007 19.27C9.50007 19.8526 9.10125 20.3465 8.55007 20.52L7.56007 20.79C7.29007 20.87 7.06007 21.01 6.88007 21.2C7.07007 21.22 7.26007 21.26 7.46007 21.26H17.4601C20.2101 21.26 22.4601 19.01 22.4601 16.26V6.26001C22.4601 3.51001 20.2101 1.26001 17.4601 1.26001H17.4501ZM17.0401 8.42001C17.0401 10.95 14.9801 13.01 12.4501 13.01C9.92007 13.01 7.86007 10.95 7.86007 8.42001V6.26001C7.86007 5.85001 8.20007 5.51001 8.61007 5.51001C9.02007 5.51001 9.36007 5.85001 9.36007 6.26001V8.42001C9.36007 10.12 10.7401 11.51 12.4501 11.51C14.1601 11.51 15.5401 10.13 15.5401 8.42001V6.26001C15.5401 5.85001 15.8801 5.51001 16.2901 5.51001C16.7001 5.51001 17.0401 5.85001 17.0401 6.26001V8.42001Z" fill="white" />
-                                            <path d="M8.51002 19.25C8.51002 19.32 8.47002 19.48 8.28002 19.54L7.30002 19.81C6.45002 20.04 5.81002 20.68 5.58002 21.53L5.32002 22.49C5.26002 22.71 5.09002 22.73 5.01002 22.73C4.93002 22.73 4.76002 22.71 4.70002 22.49L4.44002 21.52C4.21002 20.68 3.56002 20.04 2.72002 19.81L1.75002 19.55C1.54002 19.49 1.52002 19.31 1.52002 19.24C1.52002 19.16 1.54002 18.98 1.75002 18.92L2.73002 18.66C3.57002 18.42 4.21002 17.78 4.44002 16.94L4.72002 15.92C4.79002 15.75 4.95002 15.72 5.01002 15.72C5.07002 15.72 5.24002 15.74 5.30002 15.9L5.58002 16.93C5.81002 17.77 6.46002 18.41 7.30002 18.65L8.30002 18.93C8.50002 19.01 8.51002 19.19 8.51002 19.25Z" fill="white" />
-                                            </g>
-                                            <defs>
-                                            <clipPath id="clip0_3261_13140">
-                                            <rect width="24" height="24" fill="white"/>
-                                            </clipPath>
-                                            </defs>
-                                        </svg>
-                                    </span>
-                                    <a class="nav-link" href="#">Services</a>
-                                </div>
-                            </li>
-
-                            <li class="nav-item">
-                                <div class="d-flex align-items-center">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <g clip-path="url(#clip0_4418_8439)">
-                                            <path d="M16.25 22.5C17.2165 22.5 18 21.7165 18 20.75C18 19.7835 17.2165 19 16.25 19C15.2835 19 14.5 19.7835 14.5 20.75C14.5 21.7165 15.2835 22.5 16.25 22.5Z" fill="white" />
-                                            <path d="M8.25 22.5C9.2165 22.5 10 21.7165 10 20.75C10 19.7835 9.2165 19 8.25 19C7.2835 19 6.5 19.7835 6.5 20.75C6.5 21.7165 7.2835 22.5 8.25 22.5Z" fill="white" />
-                                            <path d="M4.84 3.94L4.64 6.39C4.6 6.86 4.97 7.25 5.44 7.25H20.75C21.17 7.25 21.52 6.93 21.55 6.51C21.68 4.74 20.33 3.3 18.56 3.3H6.27C6.17 2.86 5.97 2.44 5.66 2.09C5.16 1.56 4.46 1.25 3.74 1.25H2C1.59 1.25 1.25 1.59 1.25 2C1.25 2.41 1.59 2.75 2 2.75H3.74C4.05 2.75 4.34 2.88 4.55 3.1C4.76 3.33 4.86 3.63 4.84 3.94Z" fill="white" />
-                                            <path d="M20.5101 8.75H5.17005C4.75005 8.75 4.41005 9.07 4.37005 9.48L4.01005 13.83C3.87005 15.54 5.21005 17 6.92005 17H18.0401C19.5401 17 20.8601 15.77 20.9701 14.27L21.3001 9.6C21.3401 9.14 20.9801 8.75 20.5101 8.75Z" fill="white" />
-                                            </g>
-                                            <defs>
-                                            <clipPath id="clip0_4418_8439">
-                                            <rect width="24" height="24" fill="white"/>
-                                            </clipPath>
-                                            </defs>
-                                        </svg>
-                                    </span>
-                                    <a class="nav-link" href="#">Orders</a>
-                                </div>
-                            </li>
-                            <li class="nav-item">
-                                <div class="d-flex align-items-center">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <g clip-path="url(#clip0_3111_32735)">
-                                            <path d="M9 2C6.38 2 4.25 4.13 4.25 6.75C4.25 9.32 6.26 11.4 8.88 11.49C8.96 11.48 9.04 11.48 9.1 11.49C9.12 11.49 9.13 11.49 9.15 11.49C9.16 11.49 9.16 11.49 9.17 11.49C11.73 11.4 13.74 9.32 13.75 6.75C13.75 4.13 11.62 2 9 2Z" fill="white" />
-                                            <path d="M14.08 14.1499C11.29 12.2899 6.73996 12.2899 3.92996 14.1499C2.65996 14.9999 1.95996 16.1499 1.95996 17.3799C1.95996 18.6099 2.65996 19.7499 3.91996 20.5899C5.31996 21.5299 7.15996 21.9999 8.99996 21.9999C10.84 21.9999 12.68 21.5299 14.08 20.5899C15.34 19.7399 16.04 18.5999 16.04 17.3599C16.03 16.1299 15.34 14.9899 14.08 14.1499Z" fill="white" />
-                                            <path d="M19.9901 7.3401C20.1501 9.2801 18.7701 10.9801 16.8601 11.2101C16.8501 11.2101 16.8501 11.2101 16.8401 11.2101H16.8101C16.7501 11.2101 16.6901 11.2101 16.6401 11.2301C15.6701 11.2801 14.7801 10.9701 14.1101 10.4001C15.1401 9.4801 15.7301 8.1001 15.6101 6.6001C15.5401 5.7901 15.2601 5.0501 14.8401 4.4201C15.2201 4.2301 15.6601 4.1101 16.1101 4.0701C18.0701 3.9001 19.8201 5.3601 19.9901 7.3401Z" fill="white" />
-                                            <path d="M21.99 16.5904C21.91 17.5604 21.29 18.4004 20.25 18.9704C19.25 19.5204 17.99 19.7804 16.74 19.7504C17.46 19.1004 17.88 18.2904 17.96 17.4304C18.06 16.1904 17.47 15.0004 16.29 14.0504C15.62 13.5204 14.84 13.1004 13.99 12.7904C16.2 12.1504 18.98 12.5804 20.69 13.9604C21.61 14.7004 22.08 15.6304 21.99 16.5904Z" fill="white" />
-                                            </g>
-                                            <defs>
-                                            <clipPath id="clip0_3111_32735">
-                                            <rect width="24" height="24" fill="white"/>
-                                            </clipPath>
-                                            </defs>
-                                        </svg>
-                                    </span>
-                                    <a class="nav-link" href="#">Customers</a>
-                                </div>
-                            </li>
-                            <li class="nav-item">
-                                <div class="d-flex align-items-center">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M16.8 2H14.2C11 2 9 4 9 7.2V11.25H15.25C15.66 11.25 16 11.59 16 12C16 12.41 15.66 12.75 15.25 12.75H9V16.8C9 20 11 22 14.2 22H16.79C19.99 22 21.99 20 21.99 16.8V7.2C22 4 20 2 16.8 2Z" fill="white" />
-                                        <path d="M4.55994 11.2498L6.62994 9.17984C6.77994 9.02984 6.84994 8.83984 6.84994 8.64984C6.84994 8.45984 6.77994 8.25984 6.62994 8.11984C6.33994 7.82984 5.85994 7.82984 5.56994 8.11984L2.21994 11.4698C1.92994 11.7598 1.92994 12.2398 2.21994 12.5298L5.56994 15.8798C5.85994 16.1698 6.33994 16.1698 6.62994 15.8798C6.91994 15.5898 6.91994 15.1098 6.62994 14.8198L4.55994 12.7498H8.99994V11.2498H4.55994Z" fill="white" />
-                                        </svg>
-                                    </span>
-                                    <a class="nav-link" href="#">Logout</a>
-                                </div>
-                            </li>
-                        </ul>
-                    </aside>
+                    {% include "sidebar.html"%}
                 </div>
                 <div class="col-md-10 container-fluid ">
 
@@ -142,7 +34,7 @@
                                 <div class="card flex-fill">
                                     <div class="card-body ms-2">
                                         <h6 class="card-title fw-bold">Total Users</h6>
-                                        <p class="small-cards-font-style" style="color:#1b5dfa;"> 1,234</p>
+                                        <p class="small-cards-font-style" style="color:#1b5dfa;">{{total_users}}</p>
                                     </div>
                                 </div>
                                 <div class="card flex-fill ms-3">
@@ -161,7 +53,7 @@
                                 <div class="card flex-fill ms-3">
                                     <div class="card-body ms-2">
                                         <h6 class="card-title fw-bold">Total Customers</h6>
-                                        <p class="small-cards-font-style" style="color:#8c32e1;"> 2,345</p>
+                                        <p class="small-cards-font-style" style="color:#8c32e1;"> {{total_customers}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -174,16 +66,16 @@
 
                                     <div class="mt-4 ps-3 pe-3">
                                         <div class="d-flex justify-content-between">
-                                            <p>lcnalknca</p>
-                                            <p>cmcmkc</p>
+                                            <span class="d-flex"><p>New user joined:</p> <p></p></span>
+                                            <span class="d-flex"><P></P><p>hours ago</p></span>
                                         </div>
                                         <div class="d-flex justify-content-between">
-                                            <p>lcnalknca</p>
-                                            <p>cmcmkc</p>
+                                            <span class="d-flex"><p>Service Renewed:</p><p></p></span>
+                                            <span class="d-flex"><P></P><p>hours ago</p></span>
                                         </div>
                                         <div class="d-flex justify-content-between">
-                                            <p>lcnalknca</p>
-                                            <p>cmcmkc</p>
+                                            <span class="d-flex"><p>Order Placed:</p><p></p></span>
+                                            <span class="d-flex"><P></P><p>hours ago</p></span>
                                         </div>
                                     </div>
                                 </div>
@@ -196,7 +88,7 @@
                                     <h5 class="card-title fw-bold">Services Expiring in next 15 days</h5>
                                 </div>
                                 <div class=" d-flex justify-content-center align-items-center table-customize">
-                                    <table class="table table-border-less">
+                                    <table class="table table-borderless">
                                         <thead class="table-secondary">
                                             <tr>
                                             <th scope="col">Customer Name</th>
@@ -205,25 +97,29 @@
                                             <th scope="col">Action</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody class="table-light">
                                             <tr>
-                                            <th scope="row">1</th>
-                                            <td>Mark</td>
-                                            <td>Otto</td>
-                                            <td>@mdo</td>
+                                                <td>Mark</td>
+                                                <td>Otto</td>
+                                                <td>@mdo</td>
+                                                <td><button class="bell-icon" title="Notify Customers"><span><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  class="icon icon-tabler icons-tabler-filled icon-tabler-bell"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.235 19c.865 0 1.322 1.024 .745 1.668a3.992 3.992 0 0 1 -2.98 1.332a3.992 3.992 0 0 1 -2.98 -1.332c-.552 -.616 -.158 -1.579 .634 -1.661l.11 -.006h4.471z" /><path d="M12 2c1.358 0 2.506 .903 2.875 2.141l.046 .171l.008 .043a8.013 8.013 0 0 1 4.024 6.069l.028 .287l.019 .289v2.931l.021 .136a3 3 0 0 0 1.143 1.847l.167 .117l.162 .099c.86 .487 .56 1.766 -.377 1.864l-.116 .006h-16c-1.028 0 -1.387 -1.364 -.493 -1.87a3 3 0 0 0 1.472 -2.063l.021 -.143l.001 -2.97a8 8 0 0 1 3.821 -6.454l.248 -.146l.01 -.043a3.003 3.003 0 0 1 2.562 -2.29l.182 -.017l.176 -.004z" /></svg></span></button>
+                                                </td>
                                             </tr>
                                             <tr>
-                                            <th scope="row">2</th>
-                                            <td>Jacob</td>
-                                            <td>Thornton</td>
-                                            <td>@fat</td>
+                                                <td>Jacob</td>
+                                                <td>Thornton</td>
+                                                <td>@fat</td>
+                                                <td><button class="bell-icon" title="Notify Customers"><span><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  class="icon icon-tabler icons-tabler-filled icon-tabler-bell"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.235 19c.865 0 1.322 1.024 .745 1.668a3.992 3.992 0 0 1 -2.98 1.332a3.992 3.992 0 0 1 -2.98 -1.332c-.552 -.616 -.158 -1.579 .634 -1.661l.11 -.006h4.471z" /><path d="M12 2c1.358 0 2.506 .903 2.875 2.141l.046 .171l.008 .043a8.013 8.013 0 0 1 4.024 6.069l.028 .287l.019 .289v2.931l.021 .136a3 3 0 0 0 1.143 1.847l.167 .117l.162 .099c.86 .487 .56 1.766 -.377 1.864l-.116 .006h-16c-1.028 0 -1.387 -1.364 -.493 -1.87a3 3 0 0 0 1.472 -2.063l.021 -.143l.001 -2.97a8 8 0 0 1 3.821 -6.454l.248 -.146l.01 -.043a3.003 3.003 0 0 1 2.562 -2.29l.182 -.017l.176 -.004z" /></svg></span></button>
+                                                </td>
                                             </tr>
-                                            <tr>
-                                            <th scope="row">3</th>
-                                            <td>Larry</td>
-                                            <td>the Bird</td>
-                                            <td>@twitter</td>
+                                                <tr>
+                                                <td>John</td>
+                                                <td>Doe</td>
+                                                <td>@social</td>
+                                                <td><button class="bell-icon" title="Notify Customers"><span><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  class="icon icon-tabler icons-tabler-filled icon-tabler-bell"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.235 19c.865 0 1.322 1.024 .745 1.668a3.992 3.992 0 0 1 -2.98 1.332a3.992 3.992 0 0 1 -2.98 -1.332c-.552 -.616 -.158 -1.579 .634 -1.661l.11 -.006h4.471z" /><path d="M12 2c1.358 0 2.506 .903 2.875 2.141l.046 .171l.008 .043a8.013 8.013 0 0 1 4.024 6.069l.028 .287l.019 .289v2.931l.021 .136a3 3 0 0 0 1.143 1.847l.167 .117l.162 .099c.86 .487 .56 1.766 -.377 1.864l-.116 .006h-16c-1.028 0 -1.387 -1.364 -.493 -1.87a3 3 0 0 0 1.472 -2.063l.021 -.143l.001 -2.97a8 8 0 0 1 3.821 -6.454l.248 -.146l.01 -.043a3.003 3.003 0 0 1 2.562 -2.29l.182 -.017l.176 -.004z" /></svg></span></button>
+                                                </td>
                                             </tr>
+
                                         </tbody>
                                     </table>
                                 </div>
@@ -233,10 +129,10 @@
                         <div>
                             <div class="card mt-4" style="width: 100%;">
                                 <div class="card-body">
-                                    <h5 class="card-title fw-bold">Services Expiring in next 30 days</h5>
+                                    <h5 class="card-title fw-bold">Services Expired in last 30 days</h5>
                                 </div>
                                 <div class=" d-flex justify-content-center align-items-center table-customize">
-                                    <table class="table table-border-less">
+                                    <table class="table table-borderless">
                                         <thead class="table-secondary">
                                             <tr>
                                             <th scope="col">Customer Name</th>
@@ -245,24 +141,26 @@
                                             <th scope="col">Action</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody class="table-light">
                                             <tr>
-                                            <th scope="row">1</th>
                                             <td>Mark</td>
                                             <td>Otto</td>
                                             <td>@mdo</td>
                                             </tr>
                                             <tr>
-                                            <th scope="row">2</th>
                                             <td>Jacob</td>
                                             <td>Thornton</td>
                                             <td>@fat</td>
                                             </tr>
                                             <tr>
-                                            <th scope="row">3</th>
-                                            <td>Larry</td>
-                                            <td>the Bird</td>
-                                            <td>@twitter</td>
+                                            <td>John</td>
+                                            <td>Doe</td>
+                                            <td>@social</td>
+                                            </tr>
+                                            <tr>
+                                            <td>John</td>
+                                            <td>Doe</td>
+                                            <td>@social</td>
                                             </tr>
                                         </tbody>
                                     </table>

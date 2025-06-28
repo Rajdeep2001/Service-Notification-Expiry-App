@@ -74,4 +74,20 @@ main{
     height: 26px;
 }
 
+.logout-form .logout-btn{
+
+    background: none;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 20px;
+    margin-left: 10px;
+}
+
+.bell-icon{
+
+    border: none;
+    background: none;
+    color: blue;
+}
 

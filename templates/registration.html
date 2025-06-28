@@ -13,7 +13,9 @@
             <div class="alert alert-warning text-center" role="alert">
                 Enter the details!
             </div>
-        {% elif exited_email_error %}
+        {% endif %}
+
+        {% if existed_email_error %}
         
             <div class="alert alert-warning text-center" role="alert">
                 Email is already in Use!
@@ -35,6 +37,14 @@
                         <input type="email" class="form-control  form-control-lg" name="email">
                     </div>
 
+                    <div class="form-group pt-2">
+                        <label for="exampleInputPassword1">Role</label>
+                        <select class="form-select" aria-label="Default select example" name="role">
+                              <option value="Admin">Admin</option>
+                              <option value="User">User</option>
+                        </select>
+                    </div>
+
                     <div class="form-group">
                         <label for="exampleInputPassword1">Password</label>
                         <input type="password" class="form-control  form-control-lg" name="Password" id ="password" >
@@ -47,7 +57,7 @@
                     </div>
                     <div class="d-flex justify-content-between">
                         <p>Already have an Account?</p>
-                        <a href="#">Login</a>
+                        <a href="/auth/login">Login</a>
                     </div>
                     <button type="submit" class="btn text-white reg-btn">Submit</button>
                 </form>

@@ -1,0 +1,41 @@
+body{
+
+    background-color: #f4f5f7;
+}
+
+.form-most-outer-div{
+
+    height: 100vh;
+}
+
+.otp{
+    padding-bottom: 27px;
+    background-color: white;
+    border-radius: 20px;
+    width: 25%;
+
+}
+
+.form-fields-custom{
+
+    margin-left: 28px;
+    margin-right: 28px;
+}
+
+.acc-log-div{
+
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.reg-btn{
+    background-color: #007bff;
+    font-weight: 900;
+    width: 100%;
+    border-radius: 11px;
+}
+
+.form-group label{
+
+    color: gray;
+}

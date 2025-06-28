@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/userStyle.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <header class="bg-white shadow head">
+        <div class="d-flex justify-content-between py-3 container-fluid headbar-div">
+            <h4 class="font-weight-bold ">Manage Users</h4>
+            <div class="d-flex justify-content-center">
+                <p class="fw-bold pe-2">Welcome, Admin </p>
+
+                <span>
+                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-user-circle"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" /></svg>
+                </span>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section>
+            <div class="row m-0">
+                <div class="col-md-2 p-0">
+                    {% include 'sidebar.html' %}
+                </div>
+                <div class="col-md-10 container-fluid ">
+                    <section class="main-section">
+
+                        <div class="d-flex justify-content-between">
+                            <form method="post" action="{% url 'users' %}">
+                                {% csrf_token %}
+                                <input type="text" placeholder="Search Users" class="user-searchbar shadow-sm" name="search_user">
+                                <input class="btn btn-primary" type="submit" value="Submit">
+                            </form>
+                            <a class="btn btn-primary fw-bold" href="#" role="button">+ Add Users</a>
+                        </div>
+
+                        
+
+                        <table class="table table-borderless mt-5 shadow-lg">
+                            <thead class="table-secondary">
+                                <tr>
+                                <th scope="col">Id</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Roles</th>
+                                <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if find_user %}
+                                    {% for user in find_user %}
+                                        <tr class="table-light">
+                                            <td>{{ user.id }}</td>
+                                            <td>{{user.full_name}}</td>
+                                            <td>{{user.email}}</td>
+                                            {% if user.role %}
+                                                <td>Admin</td> 
+                                            {% else %}
+                                                <td>User</td>
+                                            {% endif %}
+
+                                             <td>
+
+                                                <a class="btn" href="#" role="button" style="color:blue;"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-edit"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /><path d="M16 5l3 3" /></svg></a>
+
+                                                <a class="btn" href="{% url 'user_delete' user.id %}" role="button" style="color: red;"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  class="icon icon-tabler icons-tabler-filled icon-tabler-trash"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20 6a1 1 0 0 1 .117 1.993l-.117 .007h-.081l-.919 11a3 3 0 0 1 -2.824 2.995l-.176 .005h-8c-1.598 0 -2.904 -1.249 -2.992 -2.75l-.005 -.167l-.923 -11.083h-.08a1 1 0 0 1 -.117 -1.993l.117 -.007h16z" /><path d="M14 2a2 2 0 0 1 2 2a1 1 0 0 1 -1.993 .117l-.007 -.117h-4l-.007 .117a1 1 0 0 1 -1.993 -.117a2 2 0 0 1 1.85 -1.995l.15 -.005h4z" /></svg></a>
+
+
+                                            </td>
+
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    {% for user in users %}
+                                        <tr class="table-light">
+                                            <td>{{ user.id }}</td>
+                                            <td>{{user.full_name}}</td>
+                                            <td>{{user.email}}</td>
+                                            {% if user.role %}
+                                                <td>Admin</td> 
+                                            {% else %}
+                                                <td>User</td>
+                                            {% endif %}
+                                            <td>
+
+                                            <a class="btn" href="#" role="button" style="color:blue;"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-edit"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /><path d="M16 5l3 3" /></svg></a>
+
+                                            <a class="btn" href="{% url 'user_delete' user.id %}" role="button" style="color: red;"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  class="icon icon-tabler icons-tabler-filled icon-tabler-trash"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20 6a1 1 0 0 1 .117 1.993l-.117 .007h-.081l-.919 11a3 3 0 0 1 -2.824 2.995l-.176 .005h-8c-1.598 0 -2.904 -1.249 -2.992 -2.75l-.005 -.167l-.923 -11.083h-.08a1 1 0 0 1 -.117 -1.993l.117 -.007h16z" /><path d="M14 2a2 2 0 0 1 2 2a1 1 0 0 1 -1.993 .117l-.007 -.117h-4l-.007 .117a1 1 0 0 1 -1.993 -.117a2 2 0 0 1 1.85 -1.995l.15 -.005h4z" /></svg></a>
+
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% endif %}
+
+                            </tbody>
+                        </table>
+                        <nav aria-label="...">
+                          <ul class="pagination justify-content-end">
+                            {% if users.has_previous %}
+                                <li class="page-item"><a href="/users/viewusers/?page={{users.previous_page_number}}" class="page-link">Previous</a></li>
+                            {% endif %}
+                            <li class="page-item "><a class="page-link" href="/users/viewusers/?page=1" aria-current="page">1</a></li>
+                            <li class="page-item active"><a class="page-link" href="/users/viewusers/?page=2" aria-current="page">2</a></li>
+                            <li class="page-item "><a class="page-link" href="/users/viewusers/?page=3" aria-current="page">3</a></li>
+                            {% if users.has_next %}
+                                <li class="page-item"><a class="page-link" href="/users/viewusers/?page={{users.next_page_number}}">Next</a></li>
+                            {% endif %}
+                          </ul>
+                        </nav>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+</html>

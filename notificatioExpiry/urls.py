@@ -24,5 +24,7 @@ urlpatterns = [
     path('users/',include('createUser.urls')),
     # path('userslogin/',include('Authentication.urls')),
     path('auth/',include('Authentication.urls')),
-    path('email/',views.send_test_mails)
+    path('customers/',include("customers.urls")),
+    path('services/',include("services.urls")),
+    path('cart/',include('cart.urls'))
 ]

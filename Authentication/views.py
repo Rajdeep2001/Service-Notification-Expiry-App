@@ -178,6 +178,10 @@ def forgotPassword(request):
 		User=get_user_model()
 		if not User.objects.filter(email=mail).exists():
 			return render(request,'forgot_password_email.html',{'error':True})
+	
 	return render(request,'forgot_password_email.html')
+
+
+
 
 

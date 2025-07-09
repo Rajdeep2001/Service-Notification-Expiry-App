@@ -82,4 +82,10 @@ main{
     border-radius: 9px;
 }
 
+.bell-icon{
+
+    border: none;
+    background: none;
+    color: blue;
+}
 

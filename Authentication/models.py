@@ -12,6 +12,7 @@ class User(AbstractBaseUser , PermissionsMixin):
 	email = models.EmailField(max_length=255, unique=True)
 	is_active = models.BooleanField(default=True)
 	date_joined = models.DateTimeField(default=timezone.now)
+	created_at = models.DateTimeField(auto_now_add=True)
 	is_staff = models.BooleanField(default=False)
 	password=models.CharField(max_length=255 ,null=True, blank=True)
 	is_validate=models.BooleanField(default=False)

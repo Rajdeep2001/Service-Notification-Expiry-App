@@ -45,6 +45,7 @@
                             </thead>
                             <tbody>
                                     {% for cart in carts %}
+                                        {% if not cart.confirm %}
                                         <tr class="table-light">
                                             <td>{{forloop.counter}}</td>
                                             <td>{{cart.first_name}} {{cart.last_name}}</td>
@@ -53,9 +54,10 @@
                                             <td>{{cart.service_name}}</td>
                                             <td>{{cart.service_price}}</td>
                                             <td>{{cart.expiry_date}}mins</td>
-                                            <td><a class="btn btn-primary" href="{% url 'delete_cart' cart.cart_id %}" role="button">Confirm</a></td>
+                                            <td><a class="btn btn-primary" href="{% url 'confirm_cart' cart.cart_id %}" role="button">Confirm</a></td>
 
                                         </tr>
+                                        {% endif %}
                                     {% endfor %}
 
                             </tbody>

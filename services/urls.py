@@ -4,6 +4,6 @@ from .views import viewServices,createServices
 urlpatterns=[
 	
 	path('createservice/',createServices),
-	path('viewservices/',viewServices),
+	path('viewservices/',viewServices, name='viewService'),
 	# path('time/',test_time)
 ]

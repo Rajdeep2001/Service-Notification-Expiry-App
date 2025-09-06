@@ -25,6 +25,8 @@ class Customers(models.Model):
 	@property
 	def is_expired(self):
 		return timezone.now()>self.expiry_date
+class Meta:
+	indexes=models.Index(fields=['first_name','email'])
 	
 	
 

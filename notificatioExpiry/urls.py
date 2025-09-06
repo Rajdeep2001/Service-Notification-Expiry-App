@@ -26,5 +26,6 @@ urlpatterns = [
     path('auth/',include('Authentication.urls')),
     path('customers/',include("customers.urls")),
     path('services/',include("services.urls")),
-    path('cart/',include('cart.urls'))
+    path('cart/',include('cart.urls')),
+    path('contact/',include('classbaseview.urls'))
 ]

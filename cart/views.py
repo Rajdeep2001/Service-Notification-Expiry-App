@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from django.core.mail import send_mail
 from django.utils.timezone import localtime
+from customers.signals import notify_admin
 
 @login_required
 def view_cart(request):

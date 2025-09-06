@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     'Authentication',
     'customers',
     'services',
-    'cart'
+    'cart',
+    'classbaseview'
 ]
 
 MIDDLEWARE = [
@@ -55,6 +56,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'middleware.block_user.UserBlock'
 ]
 
 ROOT_URLCONF = 'notificatioExpiry.urls'
